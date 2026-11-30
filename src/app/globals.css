@@ -3,33 +3,26 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f5f7fa;
+  --background: #f3f5f8;
   --surface: #ffffff;
-  --surface-muted: #edf1f7;
-  --foreground: #0b1320;
-  --muted: #526075;
-  --border: #dce2ec;
-  --brand-navy: #071324;
-  --brand-blue: #0c356a;
-  --brand-celeste: #2b8fd9;
-  --brand-gold: #d4af37;
+  --foreground: #111827;
+  --brand-navy: #081b4b;
+  --brand-blue: #0e3a8a;
+  --brand-celeste: #0ea5e9;
 }
 
 .dark {
-  --background: #070b11;
-  --surface: #0e1522;
-  --surface-muted: #151f30;
-  --foreground: #f1f5f9;
-  --muted: #8b9bb4;
-  --border: #1d293c;
+  --background: #0b1120;
+  --surface: #111827;
+  --foreground: #f3f4f6;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-barlow-condensed), "Barlow Condensed", system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+  --font-display: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
+  --font-mono: var(--font-inter), "Inter", system-ui, sans-serif;
 }
 
 html {
@@ -42,65 +35,45 @@ body {
   font-family: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
 .font-display {
-  font-family: var(--font-barlow-condensed), "Barlow Condensed", system-ui, sans-serif;
-}
-
-.font-mono {
-  font-family: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+  font-family: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Editorial architectural header banner — crisp diagonal planes + subtle hairline grid */
+/* LPF / Premier League inspired league section banner */
 .villarino-banner-bg {
-  background-color: #071324;
-  background-image:
-    linear-gradient(
-      115deg,
-      rgba(7, 19, 36, 0.97) 0%,
-      rgba(7, 19, 36, 0.97) 46%,
-      rgba(12, 53, 106, 0.92) 46%,
-      rgba(12, 53, 106, 0.92) 70%,
-      rgba(11, 31, 61, 0.96) 70%,
-      rgba(6, 14, 27, 0.99) 100%
-    ),
-    radial-gradient(rgba(91, 180, 245, 0.14) 1px, transparent 1px);
-  background-size: 100% 100%, 24px 24px;
+  background-color: #081b4b;
+  background-image: linear-gradient(
+    115deg,
+    #061338 0%,
+    #081b4b 52%,
+    #0e3a8a 82%,
+    #0284c7 100%
+  );
 }
 
 .dark .villarino-banner-bg {
-  background-color: #050c17;
-  background-image:
-    linear-gradient(
-      115deg,
-      rgba(5, 12, 23, 0.98) 0%,
-      rgba(5, 12, 23, 0.98) 46%,
-      rgba(10, 39, 78, 0.93) 46%,
-      rgba(10, 39, 78, 0.93) 70%,
-      rgba(9, 24, 46, 0.97) 70%,
-      rgba(4, 9, 18, 0.99) 100%
-    ),
-    radial-gradient(rgba(91, 180, 245, 0.1) 1px, transparent 1px);
-  background-size: 100% 100%, 24px 24px;
+  background-color: #06102c;
+  background-image: linear-gradient(
+    115deg,
+    #050d24 0%,
+    #081b4b 58%,
+    #0c2d6b 100%
+  );
 }
 
-/* Subtle architectural dot grid for Playoffs canvas */
+/* Clean Playoffs canvas */
 .villarino-bracket-canvas {
   background-color: #eef2f7;
-  background-image: radial-gradient(rgba(12, 53, 106, 0.12) 1px, transparent 1px);
-  background-size: 18px 18px;
 }
 
 .dark .villarino-bracket-canvas {
-  background-color: #0a101b;
-  background-image: radial-gradient(rgba(148, 163, 184, 0.1) 1px, transparent 1px);
-  background-size: 18px 18px;
+  background-color: #0e1629;
 }
 
 @media print {

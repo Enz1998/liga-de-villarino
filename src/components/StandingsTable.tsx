@@ -12,9 +12,9 @@ interface StandingsTableProps {
 }
 
 const FORM_STYLES: Record<FormResult, string> = {
-  G: "bg-emerald-600 text-white",
+  G: "bg-emerald-500 text-white",
   E: "bg-slate-400 dark:bg-slate-600 text-white",
-  P: "bg-rose-600 text-white",
+  P: "bg-rose-500 text-white",
 };
 
 const FORM_TITLES: Record<FormResult, string> = {
@@ -34,36 +34,33 @@ export function StandingsTable({
     <div className="w-full">
       {title && (
         <div className="flex items-center justify-between mb-3">
-          <h3 className="font-display text-xl font-extrabold uppercase tracking-wide text-[#0b1320] dark:text-white">
+          <h3 className="font-display text-lg font-extrabold text-slate-900 dark:text-white">
             {title}
           </h3>
-          <span className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Tabla de Posiciones
-          </span>
         </div>
       )}
 
-      <div className="w-full overflow-x-auto border border-[#dde3ec] dark:border-[#1e2a3d] bg-white dark:bg-[#0f1622]">
-        <table className="w-full text-left border-collapse min-w-[780px] tabular-nums">
+      <div className="w-full overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] shadow-xs">
+        <table className="w-full text-left border-collapse min-w-[760px] tabular-nums">
           <thead>
-            <tr className="bg-[#0A192F] dark:bg-[#060E1B] text-slate-300 font-mono text-[11px] font-semibold uppercase tracking-[0.12em]">
-              <th className="py-3 px-3 text-center w-12">#</th>
-              <th className="py-3 px-3">Equipo</th>
-              <th className="py-3 px-2 text-center">PJ</th>
-              <th className="py-3 px-2 text-center">PG</th>
-              <th className="py-3 px-2 text-center">PE</th>
-              <th className="py-3 px-2 text-center">PP</th>
-              <th className="py-3 px-2 text-center">GF</th>
-              <th className="py-3 px-2 text-center">GC</th>
-              <th className="py-3 px-2 text-center">DG</th>
-              <th className="py-3 px-3.5 text-center text-white bg-[#0C356A]/60">
-                PTS
+            <tr className="bg-slate-50 dark:bg-slate-900 text-slate-500 dark:text-slate-400 text-[11px] font-bold uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
+              <th className="py-3.5 px-3 text-center w-12">Pos</th>
+              <th className="py-3.5 px-3">Club</th>
+              <th className="py-3.5 px-2 text-center">PJ</th>
+              <th className="py-3.5 px-2 text-center">PG</th>
+              <th className="py-3.5 px-2 text-center">PE</th>
+              <th className="py-3.5 px-2 text-center">PP</th>
+              <th className="py-3.5 px-2 text-center">GF</th>
+              <th className="py-3.5 px-2 text-center">GC</th>
+              <th className="py-3.5 px-2 text-center">DG</th>
+              <th className="py-3.5 px-3.5 text-center text-[#081B4B] dark:text-[#38BDF8]">
+                Pts
               </th>
-              <th className="py-3 px-3 text-center">Últimos 5</th>
-              {hasNextMatch && <th className="py-3 px-3 text-center">Próximo</th>}
+              <th className="py-3.5 px-3 text-center">Forma</th>
+              {hasNextMatch && <th className="py-3.5 px-3 text-center">Próximo</th>}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#eef1f6] dark:divide-[#1a2436] text-sm">
+          <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
             {rows.map((row) => {
               const club = CLUBS[row.clubId];
               const nextClub = row.nextClubId ? CLUBS[row.nextClubId] : null;
@@ -73,20 +70,18 @@ export function StandingsTable({
               return (
                 <tr
                   key={row.clubId}
-                  className={`hover:bg-[#f4f7fb] dark:hover:bg-[#141e2e] transition-colors ${
-                    isCutoffRow ? "border-b-2 !border-b-emerald-500/80" : ""
+                  className={`hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors ${
+                    isCutoffRow ? "border-b-2 !border-b-emerald-500/70" : ""
                   }`}
                 >
                   <td
-                    className={`py-3 px-3 text-center font-mono text-xs font-semibold border-l-[3px] ${
-                      row.pos === 1
-                        ? "border-l-[#D4AF37] text-[#0A192F] dark:text-[#D4AF37]"
-                        : isQualifying
-                          ? "border-l-emerald-500 text-[#0b1320] dark:text-white"
-                          : "border-l-transparent text-slate-500 dark:text-slate-400"
+                    className={`py-3 px-3 text-center text-xs font-extrabold border-l-4 ${
+                      isQualifying
+                        ? "border-l-emerald-500 text-slate-900 dark:text-white"
+                        : "border-l-transparent text-slate-500 dark:text-slate-400"
                     }`}
                   >
-                    {String(row.pos).padStart(2, "0")}
+                    {row.pos}
                   </td>
                   <td className="py-3 px-3">
                     <Link
@@ -95,10 +90,10 @@ export function StandingsTable({
                     >
                       <ClubCrest clubId={row.clubId} size={26} />
                       <div>
-                        <p className="font-display text-[15px] font-bold uppercase tracking-wide text-[#0b1320] dark:text-white group-hover:text-[#0C356A] dark:group-hover:text-[#5BB4F5] leading-none transition-colors">
+                        <p className="font-bold text-slate-900 dark:text-white group-hover:text-[#0E3A8A] dark:group-hover:text-[#38BDF8] leading-tight transition-colors">
                           {club?.name}
                         </p>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400">
                           {club?.town}
                         </p>
                       </div>
@@ -123,7 +118,7 @@ export function StandingsTable({
                     {row.gc}
                   </td>
                   <td
-                    className={`py-3 px-2 text-center font-mono text-xs font-semibold ${
+                    className={`py-3 px-2 text-center text-xs font-bold ${
                       row.dg > 0
                         ? "text-emerald-600 dark:text-emerald-400"
                         : row.dg < 0
@@ -133,7 +128,7 @@ export function StandingsTable({
                   >
                     {row.dg > 0 ? `+${row.dg}` : row.dg}
                   </td>
-                  <td className="py-3 px-3.5 text-center font-display text-lg font-extrabold text-[#0C356A] dark:text-[#5BB4F5] bg-[#f7f9fc] dark:bg-[#111b2b]">
+                  <td className="py-3 px-3.5 text-center font-display text-base font-extrabold text-[#081B4B] dark:text-[#38BDF8]">
                     {row.pts}
                   </td>
                   <td className="py-3 px-3">
@@ -142,7 +137,7 @@ export function StandingsTable({
                         <span
                           key={idx}
                           title={FORM_TITLES[res]}
-                          className={`w-5 h-5 flex items-center justify-center font-mono text-[10px] font-bold ${FORM_STYLES[res]}`}
+                          className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${FORM_STYLES[res]}`}
                         >
                           {res}
                         </span>
@@ -158,12 +153,12 @@ export function StandingsTable({
                           title={`Próximo rival: ${nextClub.name}`}
                         >
                           <ClubCrest clubId={nextClub.id} size={20} />
-                          <span className="font-mono text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                          <span className="text-xs font-bold text-slate-600 dark:text-slate-300">
                             {nextClub.code}
                           </span>
                         </Link>
                       ) : (
-                        <span className="block text-center font-mono text-xs text-slate-400">
+                        <span className="block text-center text-xs text-slate-400">
                           —
                         </span>
                       )}
@@ -176,15 +171,12 @@ export function StandingsTable({
         </table>
       </div>
 
-      {/* Subtle Editorial Legend */}
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
         <div className="flex items-center gap-2">
-          <span className="inline-block w-3 h-3 border-l-[3px] border-emerald-500 bg-emerald-500/15" />
+          <span className="inline-block w-3 h-3 rounded-xs bg-emerald-500" />
           <span>Clasificación directa a Playoffs (Top {cutoff})</span>
         </div>
-        <span className="font-mono text-[11px]">
-          G: Ganado • E: Empatado • P: Perdido • Tocá un club para ver su ficha
-        </span>
+        <span>G: Ganado • E: Empatado • P: Perdido</span>
       </div>
     </div>
   );

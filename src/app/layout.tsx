@@ -1,19 +1,15 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import {
-  Barlow_Condensed,
-  Inter,
-  JetBrains_Mono,
-} from "next/font/google";
+import { Montserrat, Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
-const barlowCondensed = Barlow_Condensed({
-  variable: "--font-barlow-condensed",
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["500", "600", "700", "800", "900"],
   display: "swap",
 });
 
@@ -21,13 +17,6 @@ const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -46,20 +35,20 @@ export default function RootLayout({
     <html
       lang="es"
       suppressHydrationWarning
-      className={`${barlowCondensed.variable} ${inter.variable} ${jetbrainsMono.variable} h-full`}
+      className={`${montserrat.variable} ${inter.variable} h-full`}
     >
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('liga-villarino-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('liga-villarino-theme');if(t==='dark'){document.documentElement.classList.add('dark');}}catch(e){}})();`,
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[#f5f7fa] dark:bg-[#070b11] text-[#0b1320] dark:text-[#f1f5f9] overflow-x-hidden selection:bg-[#2B8FD9]/25 selection:text-[#0A192F] dark:selection:text-white">
+      <body className="min-h-full flex flex-col bg-[#F3F5F8] dark:bg-[#0B1120] text-[#111827] dark:text-[#F3F4F6] overflow-x-hidden">
         <ThemeProvider>
           <Suspense
             fallback={
-              <header className="h-[66px] w-full bg-[#071324] border-b border-white/10" />
+              <header className="h-[104px] w-full bg-[#081B4B]" />
             }
           >
             <Navbar />

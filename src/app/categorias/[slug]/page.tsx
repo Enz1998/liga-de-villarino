@@ -99,32 +99,32 @@ function CategoryContent({
         activeTab={activeTab}
         onTabChange={handleTabChange}
         rightMeta={
-          <div className="hidden lg:flex items-stretch divide-x divide-white/12 bg-[#050c17]/75 border border-white/12 backdrop-blur-xs">
+          <div className="hidden lg:flex items-stretch divide-x divide-white/15 bg-white/10 rounded-xl border border-white/15 backdrop-blur-xs">
             {leader && (
               <Link
                 href={`/clubes/${leader.clubId}`}
-                className="px-4 py-2.5 flex items-center gap-2.5 hover:bg-white/5 transition-colors"
+                className="px-4 py-2.5 flex items-center gap-2.5 hover:bg-white/10 transition-colors rounded-l-xl"
               >
                 <ClubCrest clubId={leader.clubId} size={26} />
                 <div>
-                  <span className="block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-400">
+                  <span className="block text-[10px] font-semibold text-blue-200">
                     Líder Clausura
                   </span>
-                  <span className="font-display text-base font-bold uppercase tracking-wide text-white leading-none">
+                  <span className="font-display text-sm font-bold text-white leading-none">
                     {CLUBS[leader.clubId]?.shortName}{" "}
-                    <span className="text-[#5BB4F5] ml-1">{leader.pts} pts</span>
+                    <span className="text-[#38BDF8] ml-1">{leader.pts} pts</span>
                   </span>
                 </div>
               </Link>
             )}
             {topScorer && (
               <div className="px-4 py-2.5 flex flex-col justify-center">
-                <span className="block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-400">
+                <span className="block text-[10px] font-semibold text-blue-200">
                   Goleador {season}
                 </span>
-                <span className="font-display text-base font-bold uppercase tracking-wide text-white leading-none mt-0.5">
+                <span className="font-display text-sm font-bold text-white leading-none mt-0.5">
                   {topScorer.player}{" "}
-                  <span className="text-[#D4AF37] ml-1">{topScorer.value}G</span>
+                  <span className="text-amber-300 ml-1">{topScorer.value} goles</span>
                 </span>
               </div>
             )}
@@ -136,11 +136,8 @@ function CategoryContent({
         {activeTab === 0 && (
           <div className="space-y-5">
             {/* Apertura / Clausura / Tabla Anual Switcher */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#dde3ec] dark:border-[#1e2a3d]">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden max-w-full">
-                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400 mr-1.5 shrink-0">
-                  Torneo
-                </span>
                 {(
                   [
                     { id: "clausura", label: "Clausura" },
@@ -152,20 +149,20 @@ function CategoryContent({
                     key={p.id}
                     type="button"
                     onClick={() => setStandingsPhase(p.id)}
-                    className={`whitespace-nowrap shrink-0 px-3 sm:px-3.5 py-2 font-display text-sm font-bold uppercase tracking-wider border transition-colors cursor-pointer ${
+                    className={`whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-xs font-bold border transition-colors cursor-pointer ${
                       standingsPhase === p.id
-                        ? "bg-[#0A192F] dark:bg-[#2B8FD9] text-white border-[#0A192F] dark:border-[#2B8FD9]"
-                        : "bg-white dark:bg-[#0f1622] text-slate-600 dark:text-slate-300 border-[#dde3ec] dark:border-[#1e2a3d] hover:border-[#0C356A]"
+                        ? "bg-[#081B4B] dark:bg-[#0284C7] text-white border-[#081B4B] dark:border-[#0284C7]"
+                        : "bg-white dark:bg-[#111827] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-[#081B4B]"
                     }`}
                   >
                     {p.label}
                   </button>
                 ))}
               </div>
-              <span className="font-mono text-xs text-slate-500 dark:text-slate-400 uppercase">
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                 {standingsPhase === "anual"
                   ? `Acumulado Temporada ${season}`
-                  : `Torneo ${standingsPhase} ${season}`}
+                  : `Torneo ${standingsPhase === "apertura" ? "Apertura" : "Clausura"} ${season}`}
               </span>
             </div>
 
@@ -179,9 +176,6 @@ function CategoryContent({
         {activeTab === 1 && (
           <div className="space-y-5">
             <div className="flex items-center gap-1.5">
-              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400 mr-2">
-                Certamen
-              </span>
               {(
                 [
                   { id: "clausura", label: `Clausura ${season}` },
@@ -192,10 +186,10 @@ function CategoryContent({
                   key={p.id}
                   type="button"
                   onClick={() => setFixturePhase(p.id)}
-                  className={`px-3.5 py-2 font-display text-sm font-bold uppercase tracking-wider border transition-colors cursor-pointer ${
+                  className={`px-4 py-2 rounded-full text-xs font-bold border transition-colors cursor-pointer ${
                     fixturePhase === p.id
-                      ? "bg-[#0A192F] dark:bg-[#2B8FD9] text-white border-[#0A192F] dark:border-[#2B8FD9]"
-                      : "bg-white dark:bg-[#0f1622] text-slate-600 dark:text-slate-300 border-[#dde3ec] dark:border-[#1e2a3d] hover:border-[#0C356A]"
+                      ? "bg-[#081B4B] dark:bg-[#0284C7] text-white border-[#081B4B] dark:border-[#0284C7]"
+                      : "bg-white dark:bg-[#111827] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-[#081B4B]"
                   }`}
                 >
                   {p.label}

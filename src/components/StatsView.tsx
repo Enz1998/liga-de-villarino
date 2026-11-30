@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { CLUBS, type PlayerStat } from "@/data/leagueData";
 import { ClubCrest } from "@/components/ClubCrest";
 
@@ -30,7 +31,7 @@ export function StatsView({
     statType === "goleadores"
       ? "Goles"
       : statType === "valla"
-        ? "GC"
+        ? "Goles en Contra"
         : "Amarillas";
 
   const options: { id: StatType; label: string }[] = [
@@ -42,21 +43,18 @@ export function StatsView({
   ];
 
   return (
-    <div className="space-y-6">
-      {/* Crisp Segmented Filter */}
-      <div className="flex flex-wrap items-center gap-2 pb-4 border-b border-[#dde3ec] dark:border-[#1e2a3d]">
-        <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400 mr-2">
-          Rubro
-        </span>
+    <div className="space-y-5">
+      {/* Pill Filter */}
+      <div className="flex flex-wrap items-center gap-2">
         {options.map((opt) => (
           <button
             key={opt.id}
             type="button"
             onClick={() => setStatType(opt.id)}
-            className={`px-3.5 py-2 font-display text-sm font-bold uppercase tracking-wider border transition-colors cursor-pointer ${
+            className={`px-4 py-2 rounded-full text-xs font-bold border transition-colors cursor-pointer ${
               statType === opt.id
-                ? "bg-[#0A192F] dark:bg-[#2B8FD9] text-white border-[#0A192F] dark:border-[#2B8FD9]"
-                : "bg-white dark:bg-[#0f1622] text-slate-600 dark:text-slate-300 border-[#dde3ec] dark:border-[#1e2a3d] hover:border-[#0C356A]"
+                ? "bg-[#081B4B] dark:bg-[#0284C7] text-white border-[#081B4B] dark:border-[#0284C7]"
+                : "bg-white dark:bg-[#111827] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-[#081B4B]"
             }`}
           >
             {opt.label}
@@ -65,41 +63,44 @@ export function StatsView({
       </div>
 
       {/* Leaderboard Table */}
-      <div className="w-full overflow-x-auto border border-[#dde3ec] dark:border-[#1e2a3d] bg-white dark:bg-[#0f1622]">
+      <div className="w-full overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] shadow-xs">
         <table className="w-full text-left border-collapse min-w-[520px] tabular-nums">
           <thead>
-            <tr className="bg-[#0A192F] dark:bg-[#060E1B] text-slate-300 font-mono text-[11px] font-semibold uppercase tracking-[0.12em]">
-              <th className="py-3 px-4 text-center w-16">#</th>
-              <th className="py-3 px-4">Jugador</th>
-              <th className="py-3 px-4">Club</th>
-              <th className="py-3 px-4 text-center w-32 text-white bg-[#0C356A]/60">
+            <tr className="bg-slate-50 dark:bg-slate-900 text-slate-500 dark:text-slate-400 text-[11px] font-bold uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
+              <th className="py-3.5 px-4 text-center w-16">Pos</th>
+              <th className="py-3.5 px-4">Jugador</th>
+              <th className="py-3.5 px-4">Club</th>
+              <th className="py-3.5 px-4 text-center w-36 text-[#081B4B] dark:text-[#38BDF8]">
                 {valueLabel}
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#eef1f6] dark:divide-[#1a2436] text-sm">
+          <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
             {rows.map((item) => {
               const club = CLUBS[item.clubId];
               return (
                 <tr
                   key={`${item.player}-${item.clubId}`}
-                  className="hover:bg-[#f4f7fb] dark:hover:bg-[#141e2e] transition-colors"
+                  className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
                 >
-                  <td className="py-3.5 px-4 text-center font-mono text-xs font-semibold text-slate-500 dark:text-slate-400">
-                    {String(item.pos).padStart(2, "0")}
+                  <td className="py-3.5 px-4 text-center text-xs font-extrabold text-slate-500">
+                    {item.pos}
                   </td>
-                  <td className="py-3.5 px-4 font-bold text-[#0b1320] dark:text-white">
+                  <td className="py-3.5 px-4 font-bold text-slate-900 dark:text-white">
                     {item.player}
                   </td>
                   <td className="py-3.5 px-4">
-                    <div className="flex items-center gap-2.5">
+                    <Link
+                      href={`/clubes/${item.clubId}`}
+                      className="flex items-center gap-2.5 group"
+                    >
                       <ClubCrest clubId={item.clubId} size={22} />
-                      <span className="font-display text-sm font-bold uppercase tracking-wide text-slate-700 dark:text-slate-300">
+                      <span className="font-semibold text-slate-700 dark:text-slate-300 group-hover:text-[#0E3A8A] dark:group-hover:text-[#38BDF8] transition-colors">
                         {club?.name}
                       </span>
-                    </div>
+                    </Link>
                   </td>
-                  <td className="py-3.5 px-4 text-center font-display text-xl font-extrabold text-[#0C356A] dark:text-[#5BB4F5] bg-[#f7f9fc] dark:bg-[#111b2b]">
+                  <td className="py-3.5 px-4 text-center font-display text-lg font-extrabold text-[#081B4B] dark:text-[#38BDF8]">
                     {item.value}
                   </td>
                 </tr>

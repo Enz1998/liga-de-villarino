@@ -8,26 +8,26 @@ import { LeagueLogo } from "@/components/LeagueLogo";
 
 export function Footer() {
   return (
-    <footer className="no-print w-full bg-[#0A192F] dark:bg-[#050B14] text-slate-300 border-t border-white/10">
+    <footer className="no-print w-full bg-[#081B4B] text-blue-100/85 border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b border-white/10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b border-white/15">
           {/* Institutional identity */}
           <div className="sm:col-span-2 lg:col-span-4 space-y-4">
             <LeagueLogo />
-            <p className="text-xs leading-relaxed text-slate-400 max-w-sm">
-              Entidad rectora del fútbol federado del Partido de Villarino,
-              Provincia de Buenos Aires. Competencias oficiales de Primera
-              División Masculina, Reserva, Veteranos y Copas Regionales.
+            <p className="text-xs leading-relaxed text-blue-100/75 max-w-sm">
+              Asociación de Fútbol de Villarino — entidad organizadora de los
+              torneos oficiales de Primera División Masculina, Reserva,
+              Veteranos y Copas Regionales del Partido de Villarino.
             </p>
-            <div className="flex items-center gap-2 text-xs text-slate-400">
-              <MapPin className="w-3.5 h-3.5 text-[#2B8FD9] shrink-0" />
-              <span>Sede Administrativa — Médanos, Partido de Villarino</span>
+            <div className="flex items-center gap-2 text-xs text-blue-100/80">
+              <MapPin className="w-4 h-4 text-[#38BDF8] shrink-0" />
+              <span>Sede Administrativa — Médanos, Buenos Aires</span>
             </div>
           </div>
 
-          {/* Torneos */}
+          {/* Categorías */}
           <div className="lg:col-span-3 space-y-3">
-            <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5BB4F5]">
+            <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#38BDF8]">
               Categorías
             </h3>
             <ul className="space-y-2 text-sm">
@@ -44,9 +44,9 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Copas & Documentación */}
+          {/* Institucional */}
           <div className="lg:col-span-2 space-y-3">
-            <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5BB4F5]">
+            <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#38BDF8]">
               Institucional
             </h3>
             <ul className="space-y-2 text-sm">
@@ -87,7 +87,7 @@ export function Footer() {
 
           {/* Contacto */}
           <div className="lg:col-span-3 space-y-3">
-            <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5BB4F5]">
+            <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#38BDF8]">
               Contacto
             </h3>
             <div className="space-y-2.5 text-sm">
@@ -95,7 +95,7 @@ export function Footer() {
                 href="mailto:ligadevillarino@gmail.com"
                 className="flex items-center gap-2 hover:text-white transition-colors"
               >
-                <Mail className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                <Mail className="w-4 h-4 text-[#38BDF8] shrink-0" />
                 <span>ligadevillarino@gmail.com</span>
               </a>
               <a
@@ -105,7 +105,7 @@ export function Footer() {
                 className="flex items-center gap-2 hover:text-white transition-colors"
               >
                 <svg
-                  className="w-3.5 h-3.5 text-slate-400 shrink-0"
+                  className="w-4 h-4 text-[#38BDF8] shrink-0"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -124,9 +124,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-blue-200/60">
           <p>© 2026 Asociación de Fútbol de Villarino. Todos los derechos reservados.</p>
-          <p className="font-mono text-[11px]">MÉDANOS • BUENOS AIRES • ARGENTINA</p>
+          <p>Médanos • Partido de Villarino • Provincia de Buenos Aires</p>
         </div>
       </div>
     </footer>
