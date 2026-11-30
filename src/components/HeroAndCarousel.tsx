@@ -172,7 +172,7 @@ export function HeroAndCarousel() {
 
         <div
           ref={carouselRef}
-          className="w-full h-full flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-hidden snap-x snap-mandatory scroll-smooth"
+          className="w-full h-full flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-hidden snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {CATEGORIES.map((category, idx) => {
             const seasonData = category.seasons[season];

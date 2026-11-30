@@ -48,7 +48,14 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${barlowCondensed.variable} ${inter.variable} ${jetbrainsMono.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col bg-[#f5f7fa] dark:bg-[#070b11] text-[#0b1320] dark:text-[#f1f5f9] transition-colors selection:bg-[#2B8FD9]/25 selection:text-[#0A192F] dark:selection:text-white">
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('liga-villarino-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();`,
+          }}
+        />
+      </head>
+      <body className="min-h-full flex flex-col bg-[#f5f7fa] dark:bg-[#070b11] text-[#0b1320] dark:text-[#f1f5f9] overflow-x-hidden selection:bg-[#2B8FD9]/25 selection:text-[#0A192F] dark:selection:text-white">
         <ThemeProvider>
           <Suspense
             fallback={

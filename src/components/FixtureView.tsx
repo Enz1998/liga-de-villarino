@@ -31,7 +31,7 @@ export function FixtureView({ matches }: FixtureViewProps) {
     <div className="w-full space-y-6">
       {/* Crisp Horizontal Matchday Selector Strip */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#dde3ec] dark:border-[#1e2a3d]">
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400 mr-2 shrink-0">
             Jornada
           </span>

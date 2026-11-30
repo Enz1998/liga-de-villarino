@@ -137,8 +137,8 @@ function CategoryContent({
           <div className="space-y-5">
             {/* Apertura / Clausura / Tabla Anual Switcher */}
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#dde3ec] dark:border-[#1e2a3d]">
-              <div className="flex items-center gap-1.5">
-                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400 mr-2">
+              <div className="flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden max-w-full">
+                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400 mr-1.5 shrink-0">
                   Torneo
                 </span>
                 {(
@@ -152,7 +152,7 @@ function CategoryContent({
                     key={p.id}
                     type="button"
                     onClick={() => setStandingsPhase(p.id)}
-                    className={`px-3.5 py-2 font-display text-sm font-bold uppercase tracking-wider border transition-colors cursor-pointer ${
+                    className={`whitespace-nowrap shrink-0 px-3 sm:px-3.5 py-2 font-display text-sm font-bold uppercase tracking-wider border transition-colors cursor-pointer ${
                       standingsPhase === p.id
                         ? "bg-[#0A192F] dark:bg-[#2B8FD9] text-white border-[#0A192F] dark:border-[#2B8FD9]"
                         : "bg-white dark:bg-[#0f1622] text-slate-600 dark:text-slate-300 border-[#dde3ec] dark:border-[#1e2a3d] hover:border-[#0C356A]"

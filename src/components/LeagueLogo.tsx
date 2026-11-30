@@ -59,17 +59,17 @@ export function LeagueLogo({ compact = false }: { compact?: boolean }) {
         />
       </svg>
 
-      <div className="flex flex-col leading-none">
-        <div className="flex items-baseline gap-2 whitespace-nowrap">
-          <span className="font-display text-xl sm:text-2xl font-extrabold tracking-[0.04em] text-white uppercase">
+      <div className="flex flex-col leading-none min-w-0">
+        <div className="flex items-baseline gap-1.5 sm:gap-2 whitespace-nowrap">
+          <span className="font-display text-lg sm:text-2xl font-extrabold tracking-[0.04em] text-white uppercase">
             LIGA DE VILLARINO
           </span>
-          <span className="font-mono text-[11px] font-semibold text-[#5BB4F5] tracking-wider">
+          <span className="font-mono text-[10px] sm:text-[11px] font-semibold text-[#5BB4F5] tracking-wider">
             {season}
           </span>
         </div>
         {!compact && (
-          <span className="text-[10px] font-medium tracking-[0.16em] text-slate-400 uppercase mt-0.5 whitespace-nowrap">
+          <span className="hidden sm:block text-[10px] font-medium tracking-[0.16em] text-slate-400 uppercase mt-0.5 whitespace-nowrap">
             Asociación de Fútbol de Villarino
           </span>
         )}
