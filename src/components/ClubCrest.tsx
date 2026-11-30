@@ -92,7 +92,7 @@ export function ClubCrest({ clubId, size = 30, className = "" }: ClubCrestProps)
           fill="#FFFFFF"
           fontSize="8.2"
           fontWeight="800"
-          fontFamily="var(--font-barlow-condensed), 'Barlow Condensed', system-ui, sans-serif"
+          fontFamily="var(--font-oswald), 'Oswald', system-ui, sans-serif"
           letterSpacing="0.9"
         >
           {club.code}

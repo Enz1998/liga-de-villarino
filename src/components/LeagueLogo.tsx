@@ -36,7 +36,7 @@ export function LeagueLogo({ compact = false }: { compact?: boolean }) {
             fill="#FFFFFF"
             fontSize="7.5"
             fontWeight="800"
-            fontFamily="var(--font-montserrat), system-ui, sans-serif"
+            fontFamily="var(--font-oswald), 'Oswald', system-ui, sans-serif"
             letterSpacing="0.8"
           >
             AFV
