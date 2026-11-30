@@ -198,7 +198,7 @@ export function HeroAndCarousel() {
                 </Link>
               </div>
 
-              <div className="divide-y divide-white/10 flex-1 flex flex-col justify-center">
+              <div className="divide-y divide-white/10 flex-1 flex flex-col justify-between">
                 {visibleMatches.map((m) => {
                   const home = CLUBS[m.homeClubId];
                   const away = CLUBS[m.awayClubId];
@@ -221,17 +221,17 @@ export function HeroAndCarousel() {
                           events: m.events,
                         })
                       }
-                      className="w-full px-3.5 py-3 hover:bg-white/6 transition-colors cursor-pointer text-left"
+                      className="w-full flex-1 flex flex-col justify-center px-3 py-2.5 hover:bg-white/6 transition-colors cursor-pointer text-left"
                     >
-                      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+                      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-1.5">
                         <div className="flex items-center justify-end gap-1.5 min-w-0">
-                          <span className="text-xs font-bold text-white truncate">
+                          <span className="text-[11px] font-bold text-white truncate">
                             {home?.shortName}
                           </span>
                           <ClubCrest clubId={m.homeClubId} size={20} />
                         </div>
 
-                        <div className="px-2 py-0.5 rounded-md bg-[#061439] border border-white/15 font-display text-xs font-extrabold text-white tabular-nums min-w-[46px] text-center">
+                        <div className="px-2 py-0.5 rounded-md bg-[#061439] border border-white/15 font-display text-xs font-extrabold text-white tabular-nums min-w-[44px] text-center">
                           {m.homeScore !== null && m.awayScore !== null
                             ? `${m.homeScore} - ${m.awayScore}`
                             : m.time}
@@ -239,7 +239,7 @@ export function HeroAndCarousel() {
 
                         <div className="flex items-center justify-start gap-1.5 min-w-0">
                           <ClubCrest clubId={m.awayClubId} size={20} />
-                          <span className="text-xs font-bold text-white truncate">
+                          <span className="text-[11px] font-bold text-white truncate">
                             {away?.shortName}
                           </span>
                         </div>
